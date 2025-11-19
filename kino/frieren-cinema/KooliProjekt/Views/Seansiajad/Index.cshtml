@@ -13,7 +13,10 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h3>@seans.ReleaseDate.ToShortTimeString()</h3>
-                        <button class="btn btn-warning">Osta piletid</button>
+                        <a asp-controller="OstaPiletid" asp-action="Index" asp-route-id="@seans.Id" class="btn btn-warning">
+                            Osta piletid
+                        </a>
+
                     </div>
                     <p><strong>@seans.KinoNimi</strong></p>
                     <p>Saal: @seans.Saal</p>
