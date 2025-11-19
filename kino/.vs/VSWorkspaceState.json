@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\pro2-main",
+    "\\pro2-main\\KooliProjekt",
+    "\\pro2-main\\KooliProjekt\\Areas",
+    "\\pro2-main\\KooliProjekt\\Controllers",
+    "\\pro2-main\\KooliProjekt\\Data",
+    "\\pro2-main\\KooliProjekt\\Models",
+    "\\pro2-main\\KooliProjekt\\Properties",
+    "\\pro2-main\\KooliProjekt\\Views",
+    "\\pro2-main\\KooliProjekt\\wwwroot"
+  ],
+  "SelectedNode": "\\pro2-main\\.gitignore",
+  "PreviewInSolutionExplorer": false
+}

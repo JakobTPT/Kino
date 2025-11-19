@@ -1,0 +1,32 @@
+﻿@model List<KooliProjekt.Models.Seansiajad>
+
+<h2>Seansiajad</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Kino Nimi</th>
+        <th>Saal</th>
+        <th>Kuupäev</th>
+        <th>Formaat</th>
+        <th>Keel</th>
+        <th>Subtiitrid</th>
+        <th>Vabu Kohti</th>
+        <th>Film</th>
+    </tr>
+
+    @foreach (var seanss in Model)
+    {
+        <tr>
+            <td>@seanss.Id</td>
+            <td>@seanss.KinoNimi</td>
+            <td>@seanss.Saal</td>
+            <td>@seanss.ReleaseDate.ToString("dd.MM.yyyy")</td>
+            <td>@seanss.Formaat</td>
+            <td>@seanss.Keel</td>
+            <td>@seanss.Subtiitrid</td>
+            <td>@seanss.VabuKohti</td>
+            <td>@seanss.Film</td>
+        </tr>
+    }
+</table>

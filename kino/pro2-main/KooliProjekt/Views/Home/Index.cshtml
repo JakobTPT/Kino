@@ -1,0 +1,199 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
+    <style>
+        .movie-carousel {
+            max-width: 1100px;
+            margin: 24px auto; /* center on page */
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            background: #000; /* background under carousel element */
+        }
+
+
+            .movie-carousel .slides {
+                position: relative;
+                width: 100%;
+                height: 0;
+                padding-bottom: 22.8%;
+            }
+
+
+            .movie-carousel .slide {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                transition: opacity 600ms ease-in-out;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .movie-carousel .slide.active {
+                    opacity: 1;
+                    z-index: 1;
+                }
+
+
+            .movie-carousel img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .movie-carousel .control {
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                line-height: 1;
+            }
+
+
+                .movie-carousel .control:focus {
+                    outline: 2px solid #fff;
+                }
+
+
+                .movie-carousel .control.prev {
+                    left: 12px;
+                }
+
+                .movie-carousel .control.next {
+                    right: 12px;
+                }
+
+
+            /* Dots */
+            .movie-carousel .dots {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 12px;
+                display: flex;
+                gap: 8px;
+            }
+
+            .movie-carousel .dot {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                border: none;
+                background: rgba(255,255,255,0.5);
+                cursor: pointer;
+                padding: 0;
+            }
+
+
+                .movie-carousel .dot.active {
+                    background: rgba(255,255,255,0.95);
+                }
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="movie-carousel" id="movieCarousel" aria-roledescription="carousel">
+            <div class="slides">
+                <div class="slide active">
+                    <img src="/images/movies/movie1.jpg" alt="Movie 1" />
+                </div>
+                <div class="slide">
+                    <img src="/images/movies/movie2.jpg" alt="Movie 2" />
+                </div>
+                <div class="slide">
+                    <img src="/images/movies/movie1.jpg" alt="Movie 3" />
+                </div>
+                <div class="slide">
+                    <img src="/images/movies/movie1.jpg" alt="Movie 4" />
+                </div>
+                <div class="slide">
+                    <img src="/images/movies/movie1.jpg" alt="Movie 5" />
+                </div>
+            </div>
+
+            <button class="control prev" id="prevBtn" aria-label="Previous slide">‹</button>
+            <button class="control next" id="nextBtn" aria-label="Next slide">›</button>
+
+            <div class="dots" id="dotsContainer" role="tablist" aria-label="Slide dots">
+                <button class="dot active" data-index="0" aria-label="Show slide 1"></button>
+                <button class="dot" data-index="1" aria-label="Show slide 2"></button>
+                <button class="dot" data-index="2" aria-label="Show slide 3"></button>
+                <button class="dot" data-index="3" aria-label="Show slide 4"></button>
+                <button class="dot" data-index="4" aria-label="Show slide 5"></button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+        const carousel = document.getElementById('movieCarousel');
+        const slides = Array.from(carousel.querySelectorAll('.slide'));
+        const dots = Array.from(carousel.querySelectorAll('.dot'));
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+
+        let current = 0;
+        const slideCount = slides.length;
+        const AUTO_ADVANCE_MS = 5000; // new slide every 5 seconds
+        let autoTimer = null;
+        function showSlide(index) {
+        index = ((index % slideCount) + slideCount) % slideCount;
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        current = index;
+        }
+
+        // Next / Prev helpers
+        function next() { showSlide(current + 1); }
+        function prev() { showSlide(current - 1); }
+
+        // Auto advance
+        function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(next, AUTO_ADVANCE_MS);
+        }
+        function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+        }
+
+        // Wire up controls
+        nextBtn.addEventListener('click', function () { next(); startAuto(); });
+        prevBtn.addEventListener('click', function () { prev(); startAuto(); });
+
+
+        // Dots navigation
+        dots.forEach(dot => dot.addEventListener('click', function () {
+        const idx = parseInt(this.getAttribute('data-index')) || 0;
+        showSlide(idx);
+        startAuto();
+        }));
+
+
+        // Pause on hover
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+
+
+        // Start automatic rotation
+        startAuto();
+
+        // Ensure a sensible initial state in case JavaScript loaded late
+        showSlide(0);
+        })();
+    </script>
+</body>
+</html>
