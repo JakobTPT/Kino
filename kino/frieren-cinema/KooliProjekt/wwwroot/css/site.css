@@ -1,18 +1,21 @@
-html {
-  font-size: 14px;
+.seansid-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+    .seansid-table th,
+    .seansid-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
+    .seansid-table th {
+        background-color: #222;
+        color: #fff;
+        text-transform: uppercase;
+    }
 
-body {
-  margin-bottom: 60px;
-}
+    .seansid-table tr:nth-child(even) {
+        background-color: #f4f4f4;
+    }
