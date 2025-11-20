@@ -1,5 +1,31 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<KooliProjekt.Models.Seat>
+
 @{
+    ViewData["Title"] = "Available Seats";
 }
+
+<h1>Available Seats</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Row</th>
+            <th>Seat Number</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var seat in Model)
+        {
+            <tr>
+                <td>@seat.Row</td>
+                <td>@seat.Number</td>
+                <td>@seat.Price</td>
+                <td>
+                    <a href="@Url.Action("BuyTicket", "Ostapiletid", new { seatId = seat.Id })" class="btn btn-success">Buy Ticket</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

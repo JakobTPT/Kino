@@ -1,0 +1,18 @@
+﻿@model KooliProjekt.Models.Ostapiletid
+
+@{
+    ViewData["Title"] = "Purchase Success";
+}
+
+<h1>Ticket Purchase Successful!</h1>
+
+<div>
+    <h3>Ticket Details</h3>
+    <p><strong>Ticket Name:</strong> @Model.TicketName</p>
+    <p><strong>Row:</strong> @Model.Seat.Row</p>
+    <p><strong>Seat Number:</strong> @Model.Seat.Number</p>
+    <p><strong>Price:</strong> @Model.Price</p>
+    <p><strong>Purchased On:</strong> @Model.DatePurchased</p>
+
+    <a href="@Url.Action("Index", "Ostapiletid")" class="btn btn-primary">Back to Seat Selection</a>
+</div>
